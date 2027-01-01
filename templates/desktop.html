@@ -283,6 +283,19 @@
             text-decoration: none; color: white; z-index: 10001;
         }
         .logout-icon:hover { background: rgba(255, 0, 0, 0.5); transform: scale(1.1); }
+        @media (max-width: 800px) {
+            .window {
+                top: 8px !important;
+                left: 8px !important;
+                width: calc(100vw - 16px) !important;
+                height: calc(100dvh - 66px) !important;
+                min-width: 0;
+                min-height: 0;
+            }
+            .logout-icon { z-index: 10 !important; }
+            .window-control { width: 22px; height: 22px; }
+            .about-header { flex-direction: column; align-items: center; }
+        }
     </style>
 </head>
 <body>
@@ -300,7 +313,10 @@
             <div class="desktop-icon" onclick="openWindow('skills-window')">
                 <div class="icon-image">⚡️</div><span class="icon-label">Skills</span>
             </div>
-             <div class="desktop-icon" onclick="openWindow('certs-window')">
+             <div class="desktop-icon" onclick="openWindow('projects-window')">
+                <div class="icon-image">🛠️</div><span class="icon-label">Projects</span>
+            </div>
+            <div class="desktop-icon" onclick="openWindow('certs-window')">
                 <div class="icon-image">🏆</div><span class="icon-label">Certifications</span>
             </div>
             <div class="desktop-icon" onclick="openWindow('email-window')">
@@ -343,9 +359,9 @@
             <div class="about-header">
                 <img src="{{ url_for('static', filename='images/hamza.jpg') }}" alt="Mohammad Hamza" class="about-profile-pic">
                 <div>
-                    <p>I am an ambitious and tech-savvy <strong>Cybersecurity undergraduate</strong> at Birmingham City University with hands-on experience across IT service desk support, digital database solutions, and artificial intelligence model training. I have developed strong technical troubleshooting skills and am adept at analyzing complex data and creating innovative solutions, with proficiency in <strong>Python, SQL, and Java</strong>.</p>
-                    <p>My experience spans managing incidents, addressing security risks, and supporting both business operations and technical teams. I am dedicated to continuous professional development and have earned several industry-recognized certifications, including the Google Cybersecurity Professional Certificate and Microsoft SC-200.</p>
-                    <p>My freelance work in training and evaluating advanced AI models at Outlier has further strengthened my analytical thinking and understanding of cutting-edge technology trends. I am a fast learner, effective communicator, and a dependable team player committed to delivering high standards and helping organizations achieve secure digital transformation.</p>
+                    <p>I'm a final year <strong>Cyber Security student</strong> at Birmingham City University, predicted a first class degree and graduating in July 2027. I work mainly in <strong>Python, SQL and Java</strong>.</p>
+                    <p>Alongside my degree I lead a CRM project at Claremont Living Group and evaluate AI models for Outlier AI. Before that I taught computing in schools, worked on a service desk at Serco and built a database for HS2.</p>
+                    <p>I'm Capture the Flag Captain and Head of Research for the BCU Cyber Security Society. My main interests are offensive security and how AI is changing both attack and defence.</p>
                 </div>
             </div>
         </div>
@@ -363,42 +379,61 @@
         <div class="window-content">
             <h2>Work Experience</h2>
             <div class="job-entry">
-                <div class="job-title">Training AI Models (Freelance)</div>
-                <div class="company">Outlier — Remote</div>
-                <div class="date">Jan 2025 – Present</div>
+                <div class="job-title">CRM Project Lead</div>
+                <div class="company">Claremont Living Group, Birmingham</div>
+                <div class="date">Aug 2026 to present</div>
                 <ul>
-                    <li>Support AI development by training and validating machine learning models for various practical tasks.</li>
-                    <li>Ensure data integrity, accuracy, and security compliance.</li>
-                    <li>Contribute insights to improve AI accuracy and performance.</li>
+                    <li>Lead the CRM project across nine operational services, gathering requirements from service managers and finance.</li>
+                    <li>Turn business processes into clear specifications that developers can build from.</li>
+                    <li>Designed an automated ticketing workflow using Power Automate, SharePoint and Microsoft Lists.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <div class="job-title">Computing Teaching Intern</div>
+                <div class="company">Bishop Challoner Catholic College and St Jude's Catholic School, Birmingham</div>
+                <div class="date">Jun 2026 to Jul 2026</div>
+                <ul>
+                    <li>Planned and taught computing lessons from Year 1 to Year 10, covering logic gates, Python and Scratch.</li>
+                    <li>Explained technical ideas in a way that worked for mixed ability groups.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <div class="job-title">AI Training Specialist (Freelance)</div>
+                <div class="company">Outlier AI, Remote</div>
+                <div class="date">Jan 2025 to present</div>
+                <ul>
+                    <li>Evaluate and rank AI generated code and responses against technical, safety and quality standards.</li>
+                    <li>Design prompts that test how models reason and where they fail.</li>
+                    <li>Run factuality checks and back up each judgement with evidence.</li>
                 </ul>
             </div>
             <div class="job-entry">
                 <div class="job-title">Service Desk Analyst</div>
                 <div class="company">Serco, Birmingham</div>
-                <div class="date">Jun 2024 – Jul 2024</div>
+                <div class="date">Jun 2024 to Jul 2024</div>
                 <ul>
                     <li>Managed incidents and service requests using Service Management systems.</li>
-                    <li>Troubleshot, analyzed, and resolved IT issues, escalating critical cases and documenting solutions.</li>
+                    <li>Diagnosed and resolved IT issues, escalating critical cases and documenting solutions.</li>
                     <li>Collaborated with team and picked up additional responsibilities to improve service delivery.</li>
                 </ul>
             </div>
             <div class="job-entry">
-                <div class="job-title">Digital Database Solution</div>
+                <div class="job-title">Database Developer</div>
                 <div class="company">HS2 (High Speed Two) Ltd, Birmingham</div>
-                <div class="date">Apr 2023 – Jun 2023</div>
+                <div class="date">Apr 2023 to Jun 2023</div>
                 <ul>
                     <li>Designed, implemented, and tested secure digital database solutions using Python and SQL.</li>
                     <li>Applied encryption and advanced security measures for data protection.</li>
-                    <li>Analyzed large datasets and led technical documentation for end-users.</li>
+                    <li>Analysed large datasets and led technical documentation for end-users.</li>
                 </ul>
             </div>
             <div class="job-entry">
                 <div class="job-title">Warehouse Operative</div>
                 <div class="company">Royal Mail, Birmingham</div>
-                <div class="date">Nov 2022 – Jan 2023 | Oct 2024 – Dec 2024</div>
+                <div class="date">Nov 2022 to Jan 2023 | Oct 2024 to Dec 2024</div>
                 <ul>
                     <li>Scanned, sorted, and dispatched packages, ensuring optimal efficiency during peak seasons.</li>
-                    <li>Maintained organizational standards to support smooth workflow and customer satisfaction.</li>
+                    <li>Maintained site standards to support smooth workflow and customer satisfaction.</li>
                 </ul>
             </div>
         </div>
@@ -416,14 +451,18 @@
         <div class="window-content">
             <h2>Education</h2>
             <div class="education-entry">
-                <div class="edu-title">BSc (Hons) Cybersecurity</div>
+                <div class="edu-title">BSc (Hons) Cyber Security</div>
                 <div class="school">Birmingham City University</div>
-                <div class="date">Sep 2024 – Jul 2027</div>
+                <div class="date">Sep 2024 to Jul 2027</div>
+                <ul>
+                    <li><strong>Predicted grade:</strong> First class honours</li>
+                    <li>Modules include Network and Internet Forensics, Software Security, Applied Cryptography and System Security Attacks and Defences.</li>
+                </ul>
             </div>
             <div class="education-entry">
                 <div class="edu-title">Level 3 T Level Digital Production, Design and Development</div>
                 <div class="school">Solihull College & University Centre</div>
-                <div class="date">Sep 2022 – Jul 2024</div>
+                <div class="date">Sep 2022 to Jul 2024</div>
                 <ul>
                     <li><strong>Grade:</strong> B B B (120 UCAS Points)</li>
                     <li>Delivered digital projects using Python, SQL, and Java, including a full-stack zoo booking system.</li>
@@ -433,9 +472,9 @@
             <div class="education-entry">
                 <div class="edu-title">GCSEs</div>
                 <div class="school">Moseley School & Sixth Form</div>
-                <div class="date">Sep 2017 – Jul 2022</div>
+                <div class="date">Sep 2017 to Jul 2022</div>
                 <ul>
-                    <li>Achieved 8 GCSEs (Including Maths and English; grades 4–7).</li>
+                    <li>9 GCSEs at grade 4 and above, including Maths and English.</li>
                 </ul>
             </div>
         </div>
@@ -461,6 +500,11 @@
                 <div class="skill-item">Technical Troubleshooting</div>
                 <div class="skill-item">SIEM Tools</div>
                 <div class="skill-item">Microsoft Defender XDR</div>
+                <div class="skill-item">Microsoft Sentinel</div>
+                <div class="skill-item">Capture the Flag</div>
+                <div class="skill-item">Linux</div>
+                <div class="skill-item">Digital Forensics</div>
+                <div class="skill-item">Power Automate</div>
                 <div class="skill-item">Service Desk Support</div>
                 <div class="skill-item">Database Design & Management</div>
                 <div class="skill-item">Encryption</div>
@@ -472,7 +516,43 @@
         </div>
     </div>
 
-    <div class="window" id="certs-window" style="top: 140px; left: 550px;">
+    <div class="window" id="projects-window" style="top: 100px; left: 300px;">
+        <div class="window-header">
+            <span class="window-title">Projects</span>
+            <div class="window-controls">
+                <div class="window-control minimize-btn" onclick="closeWindow('projects-window')"></div>
+                <div class="window-control maximize-btn" onclick="maximizeWindow('projects-window')"></div>
+                <div class="window-control close-btn" onclick="closeWindow('projects-window')"></div>
+            </div>
+        </div>
+        <div class="window-content">
+            <h2>Projects</h2>
+            <div class="job-entry">
+                <div class="job-title">LATENSA</div>
+                <div class="company">Final year project</div>
+                <div class="date">In progress</div>
+                <ul>
+                    <li>Looks at whether an attacker is a person, a script or an AI agent, using the timing and behaviour they leave in host and network data.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <div class="job-title">AquaSense AI</div>
+                <div class="company">Full stack web app</div>
+                <ul>
+                    <li>A wastewater compliance monitoring platform with a NestJS backend, React frontend and SQLite database.</li>
+                </ul>
+            </div>
+            <div class="job-entry">
+                <div class="job-title">AutoReviver</div>
+                <div class="company">Prototype</div>
+                <ul>
+                    <li>A used car parts platform for the UK, with AI powered search and listing generation.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="window" id="certs-window" style="top: 140px; left: 480px;">
         <div class="window-header">
             <span class="window-title">Certifications</span>
             <div class="window-controls">
@@ -492,8 +572,8 @@
             </a>
             <a href="{{ url_for('static', filename='images/SC200.png') }}" target="_blank" class="cert-link">
                 <div class="job-entry">
-                    <div class="job-title">SC-200: Mitigate threats using Microsoft Defender XDR</div>
-                    <div class="company">Microsoft</div>
+                    <div class="job-title">SC-200 Learning Path: Mitigate threats using Microsoft Defender XDR</div>
+                    <div class="company">Microsoft Learn</div>
                     <div class="date">Completed: June 26, 2025</div>
                 </div>
             </a>
@@ -523,7 +603,7 @@
         </div>
     </div>
 
-    <div class="window" id="email-window" style="top: 180px; left: 200px;">
+    <div class="window{% if get_flashed_messages() %} active{% endif %}" id="email-window" style="top: 180px; left: 200px;">
         <div class="window-header">
             <span class="window-title">Contact Me</span>
             <div class="window-controls">
@@ -535,6 +615,9 @@
         <div class="window-content">
             <h2>Get In Touch</h2>
             <p>Feel free to get in touch using the form below. I'll do my best to respond as soon as possible!</p>
+            {% for text in get_flashed_messages() %}
+            <p class="form-result"><strong>{{ text }}</strong></p>
+            {% endfor %}
             <form class="contact-form" action="{{ url_for('send_message') }}" method="POST">
                 <div class="form-group">
                     <label for="name">Your Name</label>

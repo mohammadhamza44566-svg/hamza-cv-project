@@ -53,7 +53,7 @@ def send_message():
         flash("✅ Message sent successfully!", "success")
     except Exception as e:
         print(f"❌ Error sending email: {e}")
-        flash("❌ Error sending message. Try again later.", "danger")
+        flash("❌ Your message could not be sent. Please contact me on LinkedIn instead.", "danger")
 
     return redirect(url_for('desktop'))
 
