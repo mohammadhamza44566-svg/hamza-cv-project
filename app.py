@@ -1,4 +1,5 @@
 import os
+import secrets
 from flask import Flask, render_template, redirect, url_for, request, flash
 from flask_mail import Mail, Message
 from dotenv import load_dotenv
@@ -6,7 +7,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "supersecretkey"
+# Set SECRET_KEY in the environment. The random fallback is for local use only.
+app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
@@ -51,9 +53,9 @@ def send_message():
         flash("✅ Message sent successfully!", "success")
     except Exception as e:
         print(f"❌ Error sending email: {e}")
-        flash("❌ Error sending message. Try again later.", "danger")
+        flash("❌ Your message could not be sent. Please contact me on LinkedIn instead.", "danger")
 
     return redirect(url_for('desktop'))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
